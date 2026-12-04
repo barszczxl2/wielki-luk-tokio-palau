@@ -104,3 +104,10 @@ Produkcja = VPS Hostinger; cron publikuje `main` codziennie ok. 05:35 UTC (06:35
 - Pliki: public/tokio-palau/mapa/index.html, public/tokio-palau/index.html, public/palau/assets/*.js
 - Produkcja: na wielki-luk.pl
 - Commity: 82eb333, 8bc8268
+
+## 2026-12-04 — Claude — Wielki Łuk przesunięty na 2028, plan Japonii XI 2027
+- Co: Nowa strona planu `public/japonia-2027/` (30 dni sam, 31.10–30.11.2027, kolej z gór na południe, budżet 40 000 zł, JR Pass, rezerwacje). Strona główna `home/index.html`: komunikat o odwołaniu wielkiego łuku w 2027 i przesunięciu na 2028, licznik i trasa Japonii, nowe karty.
+- Pliki: public/japonia-2027/*, home/index.html, docs/PRZENIESIENIE-JAPONIA-2027.md
+- Sprawdzone: zrzuty Playwright 1280 i 390 px, bez poziomego przewijania; dni tygodnia 2027 policzone; suma budżetu i nocy (29) się zgadza
+- Produkcja: NIE — do przeniesienia do wielki-luk-web (brak dostępu z sesji zadania zaplanowanego)
+- Commit: brak

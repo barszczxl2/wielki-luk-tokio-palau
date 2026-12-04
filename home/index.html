@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wielki Łuk — podróże, miejsca i historie</title>
-<meta name="description" content="Dużo dróg mam już za sobą, dopiero teraz sam koduję tę stronę. Plany wypraw dzień po dniu, mapy i checklisty: Tokio, Palau, Seul w listopadzie 2026 i wielki łuk kolejowy we wrześniu 2027.">
+<meta name="description" content="Sam koduję tę stronę i planuję wyprawy dzień po dniu. W listopadzie 2027 trzydzieści dni koleją po Japonii. Wielki łuk kolejowy z Bangkoku do Wietnamu przesunięty na 2028.">
 <link rel="canonical" href="https://wielki-luk.pl/">
 <link rel="alternate" hreflang="pl" href="https://wielki-luk.pl/">
 <link rel="alternate" hreflang="fr" href="https://wielki-luk.pl/fr">
@@ -12,9 +12,9 @@
 <link rel="alternate" hreflang="x-default" href="https://wielki-luk.pl/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wielki Łuk — podróże, miejsca i historie">
-<meta property="og:description" content="Sam koduję tę stronę i planuję wyprawy dzień po dniu. W listopadzie 2026 Tokio, Palau i Seul, we wrześniu 2027 wielki łuk kolejowy z Bangkoku do Zatoki Ha Long.">
+<meta property="og:description" content="Listopad 2027: trzydzieści dni koleją po Japonii, z gór na południe. Wielki łuk kolejowy z Bangkoku do Zatoki Ha Long przesunięty na 2028.">
 <meta property="og:url" content="https://wielki-luk.pl/">
-<meta property="og:image" content="https://wielki-luk.pl/palau/palau-aerial.jpg">
+<meta property="og:image" content="https://wielki-luk.pl/podroze/japonia-2027/img/kawaguchiko-momiji-tunnel-fuji.jpg">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,6 +98,13 @@
   .hero h1{font-size:clamp(38px,6vw,72px);margin:18px 0 22px;max-width:16ch}
   .hero h1 em{font-style:italic;color:#7FD8D4}
   .hero .lead{max-width:56ch;font-size:18px;line-height:1.7;opacity:.95}
+
+  /* ---------- Komunikat: zmiana planów ---------- */
+  .komunikat{background:var(--papier);border-bottom:1px solid var(--piasek);padding:28px 0}
+  .komunikat .wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .komunikat p{flex:1 1 320px;font-size:16.5px;max-width:70ch}
+  .komunikat a{color:var(--granat)}
+  .komunikat a:hover{color:var(--hanko)}
 
   /* ---------- Licznik: tablica odlotów ---------- */
   .odlot{background:var(--granat);color:var(--papier);padding:64px 0}
@@ -212,11 +219,19 @@
 
 <!-- HERO: zdjęcie Palau + głos w pierwszej osobie -->
 <section class="hero">
-  <img src="/palau/palau-aerial.jpg" alt="Rock Islands na Palau z lotu ptaka — turkusowa laguna">
+  <img src="/podroze/japonia-2027/img/kawaguchiko-momiji-tunnel-fuji.jpg" alt="Czerwone klony nad jeziorem Kawaguchi, w tle Fuji">
   <div class="wrap">
     <span class="kicker">Wielki Łuk — mój dziennik podróży</span>
     <h1>Świat jest większy niż moje <em>przyzwyczajenia.</em></h1>
-    <p class="lead">Dużo dróg mam już za sobą, ale dopiero teraz — gdy sam koduję tę stronę — wszystko zaczęło się spinać w całość: trasy, mapy, kod. Marzenia małego chłopca się realizują. 4 listopada lecę do Tokio, potem Palau i Seul.</p>
+    <p class="lead">Dużo dróg mam już za sobą, ale dopiero teraz, kiedy sam koduję tę stronę, trasy, mapy i kod zaczęły się spinać w całość. Plany na 2027 rok się zmieniły: w listopadzie jadę sam na trzydzieści dni do Japonii.</p>
+  </div>
+</section>
+
+<!-- KOMUNIKAT: Wielki łuk przesunięty -->
+<section class="komunikat" aria-label="Zmiana planów">
+  <div class="wrap">
+    <span class="stempel">przesunięty · 2028</span>
+    <p><strong>Wielki łuk kolejowy we wrześniu 2027 odwołany.</strong> Trasa z Bangkoku przez Laos i Junnan do Wietnamu przechodzi na 2028 rok. Listopad 2027 dostaje Japonia, wcześniej planowana na początek 2028. <a href="/podroze/japonia-2027/">Plan Japonii</a> · <a href="/bangkok-halong">plan wielkiego łuku</a></p>
   </div>
 </section>
 
@@ -226,7 +241,7 @@
     <div>
       <span class="kicker" style="color:var(--turkus)">Najbliższa wyprawa</span>
       <h2 id="odlot-tytul">Do wylotu <em>zostało:</em></h2>
-      <div class="odlot-info">4.11 (środa) 22:40 · WAW → NRT · standby</div>
+      <div class="odlot-info">31.10.2027 (niedziela) · WAW → Tokio · termin roboczy</div>
     </div>
     <div class="licznik" id="licznik" aria-live="polite">
       <div class="cel"><div class="cyfra" id="l-d">–</div><div class="jedn">dni</div></div>
@@ -240,35 +255,42 @@
 <!-- TRASA: łuk rysuje się przy scrollu -->
 <section class="trasa" id="trasa">
   <div class="wrap">
-    <span class="kicker">Tokio → Palau → Seul · 4–23 listopada</span>
-    <h2>Jedna linia, <em>pięć lotnisk.</em></h2>
-    <svg class="trasa-svg" viewBox="0 0 1000 210" id="trasaSvg" role="img" aria-label="Trasa wyprawy: Warszawa, Tokio, Koror, Narita, Seul, Warszawa">
+    <span class="kicker">Japonia · 31 października – 30 listopada 2027</span>
+    <h2>Jedna linia, <em>trzydzieści dni.</em></h2>
+    <svg class="trasa-svg" viewBox="0 0 1000 210" id="trasaSvg" role="img" aria-label="Trasa wyprawy: Warszawa, Tokio, Alpy japońskie, Kanazawa, Osaka, Kioto, Hiroszima, Kiusiu, Tokio, Warszawa">
       <path class="linia" id="liniaTrasy"
-        d="M70 150 C 160 150, 180 90, 265 90 C 350 90, 370 130, 455 130 C 540 130, 560 70, 645 70 C 730 70, 750 120, 835 120 C 895 120, 910 150, 940 150"/>
+        d="M50 150 C100 150,100 90,150 90 S200 130,250 130 S300 70,350 70 S400 120,450 120 S500 80,550 80 S600 130,650 130 S700 90,750 90 S800 120,850 120 S900 150,950 150"/>
       <g>
-        <circle class="punkt" cx="70" cy="150" r="6"/>
-        <text class="kod" x="70" y="185" text-anchor="middle">WAW</text>
-        <text class="miasto" x="70" y="202" text-anchor="middle">wylot 4.11</text>
-
-        <circle class="punkt punkt-nast" cx="265" cy="90" r="7"/>
-        <text class="kod" x="265" y="55" text-anchor="middle">NRT</text>
-        <text class="miasto" x="265" y="72" text-anchor="middle">Tokio · 5–11.11</text>
-
-        <circle class="punkt" cx="455" cy="130" r="6"/>
-        <text class="kod" x="455" y="165" text-anchor="middle">ROR</text>
-        <text class="miasto" x="455" y="182" text-anchor="middle">Palau · 11–19.11</text>
-
-        <circle class="punkt" cx="645" cy="70" r="6"/>
-        <text class="kod" x="645" y="35" text-anchor="middle">NRT</text>
-        <text class="miasto" x="645" y="52" text-anchor="middle">noc w Naricie</text>
-
-        <circle class="punkt" cx="835" cy="120" r="6"/>
-        <text class="kod" x="835" y="95" text-anchor="middle">ICN</text>
-        <text class="miasto" x="835" y="110" text-anchor="middle">Seul · 20–23.11</text>
-
-        <circle class="punkt" cx="940" cy="150" r="6"/>
-        <text class="kod" x="940" y="185" text-anchor="middle">WAW</text>
-        <text class="miasto" x="940" y="202" text-anchor="middle">powrót 23.11</text>
+        <circle class="punkt" cx="50" cy="150" r="6"/>
+        <text class="kod" x="50" y="185" text-anchor="middle">WAW</text>
+        <text class="miasto" x="50" y="202" text-anchor="middle">wylot 31.10</text>
+        <circle class="punkt punkt-nast" cx="150" cy="90" r="7"/>
+        <text class="kod" x="150" y="55" text-anchor="middle">TOKIO</text>
+        <text class="miasto" x="150" y="72" text-anchor="middle">1–4.11</text>
+        <circle class="punkt" cx="250" cy="130" r="6"/>
+        <text class="kod" x="250" y="165" text-anchor="middle">ALPY</text>
+        <text class="miasto" x="250" y="182" text-anchor="middle">4–8.11</text>
+        <circle class="punkt" cx="350" cy="70" r="6"/>
+        <text class="kod" x="350" y="35" text-anchor="middle">KANAZAWA</text>
+        <text class="miasto" x="350" y="52" text-anchor="middle">8–10.11</text>
+        <circle class="punkt" cx="450" cy="120" r="6"/>
+        <text class="kod" x="450" y="155" text-anchor="middle">OSAKA</text>
+        <text class="miasto" x="450" y="172" text-anchor="middle">10–14.11</text>
+        <circle class="punkt" cx="550" cy="80" r="6"/>
+        <text class="kod" x="550" y="45" text-anchor="middle">KIOTO</text>
+        <text class="miasto" x="550" y="62" text-anchor="middle">15–21.11</text>
+        <circle class="punkt" cx="650" cy="130" r="6"/>
+        <text class="kod" x="650" y="165" text-anchor="middle">HIROSZIMA</text>
+        <text class="miasto" x="650" y="182" text-anchor="middle">21–23.11</text>
+        <circle class="punkt" cx="750" cy="90" r="6"/>
+        <text class="kod" x="750" y="55" text-anchor="middle">KIUSIU</text>
+        <text class="miasto" x="750" y="72" text-anchor="middle">23–28.11</text>
+        <circle class="punkt" cx="850" cy="120" r="6"/>
+        <text class="kod" x="850" y="155" text-anchor="middle">TOKIO</text>
+        <text class="miasto" x="850" y="172" text-anchor="middle">28–30.11</text>
+        <circle class="punkt" cx="950" cy="150" r="6"/>
+        <text class="kod" x="950" y="185" text-anchor="middle">WAW</text>
+        <text class="miasto" x="950" y="202" text-anchor="middle">powrót 30.11</text>
       </g>
     </svg>
   </div>
@@ -282,28 +304,38 @@
 <section class="blok" id="podroze">
   <div class="wrap">
     <span class="kicker">Podróże</span>
-    <h2>Najpierw pomysł. <em>Potem w drogę.</em></h2>
+    <h2>Najpierw pomysł. <em>Potem bilet.</em></h2>
     <p class="lead">Tu trzymam plany moich wypraw — rozpisane dzień po dniu, z cenami i formalnościami. Robię je dla siebie, ale może i Tobie się przydadzą. Jedno zastrzeżenie: przepisy lubią się zmieniać, więc zanim zaufasz, sprawdź u źródła.</p>
 
     <div class="karty">
-      <a class="karta" href="/tokio-palau/">
-        <img src="/tokio-palau/img/2025-shibuya-crossing-at-night.jpg" alt="Skrzyżowanie Shibuya w Tokio nocą">
+      <a class="karta" href="/podroze/japonia-2027/">
+        <img src="/podroze/japonia-2027/img/kawaguchiko-momiji-tunnel-fuji.jpg" alt="Czerwone klony nad jeziorem Kawaguchi i Fuji">
         <div class="nadzór">
-          <h3>Tokio. Palau. Seul.</h3>
-          <span class="stempel">wylot 4.11</span>
+          <h3>Japonia. 30 dni.</h3>
+          <span class="stempel">wylot 31.10.2027</span>
         </div>
-        <span class="kicker" style="color:var(--granat);opacity:.6">Listopad 2026</span>
-        <p>Od neonów do błękitu Pacyfiku. Plan dzień po dniu, miejsca do zobaczenia i przygotowania do drogi.</p>
+        <span class="kicker" style="color:var(--granat);opacity:.6">Listopad 2027</span>
+        <p>Z Alp japońskich przez Kanazawę, Osakę i Kioto na Kiusiu, za jesiennymi liśćmi. Trasa dzień po dniu, kolej, budżet i terminy rezerwacji.</p>
       </a>
 
       <a class="karta" href="/bangkok-halong">
         <img src="/img/etap-04-wientian-vang-vieng.jpg" alt="Pociąg LCR na wiadukcie w Laosie">
         <div class="nadzór">
           <h3>Wielki łuk kolejowy</h3>
-          <span class="stempel szary">w planach · ix 2027</span>
+          <span class="stempel szary">przesunięty · 2028</span>
         </div>
-        <span class="kicker" style="color:var(--granat);opacity:.6">Wrzesień 2027</span>
-        <p>Z Bangkoku przez Laos i Junnan do Wietnamu. Rozpisana trasa, mapa etapów i notatki do dalszego planowania.</p>
+        <span class="kicker" style="color:var(--granat);opacity:.6">2028 · było: wrzesień 2027</span>
+        <p>Z Bangkoku przez Laos i Junnan do Wietnamu. W 2027 się nie odbędzie, trasa i mapa etapów czekają na 2028 rok.</p>
+      </a>
+
+      <a class="karta" href="/podroze/tokio-palau-seul/">
+        <img src="/tokio-palau/img/2025-shibuya-crossing-at-night.jpg" alt="Skrzyżowanie Shibuya w Tokio nocą">
+        <div class="nadzór">
+          <h3>Tokio. Palau. Seul.</h3>
+          <span class="stempel szary">xi 2026</span>
+        </div>
+        <span class="kicker" style="color:var(--granat);opacity:.6">Listopad 2026</span>
+        <p>Od neonów do błękitu Pacyfiku. Plan dzień po dniu, miejsca do zobaczenia i przygotowania do drogi.</p>
       </a>
     </div>
   </div>
@@ -314,8 +346,8 @@
   <div class="wrap">
     <span class="kicker" style="color:var(--turkus)">Relacje</span>
     <h2>Na razie pusto — <em>i o to chodzi.</em></h2>
-    <p class="lead">Zeszyt podróży kupię 6 listopada w Shinjuku (jest w planie, dzień drugi), a pierwsze wydruki z SELPHY wkleję jeszcze tamtego wieczoru. Relacje z Tokio, Palau i Seulu pojawią się tutaj po powrocie.</p>
-    <span class="mono-maly">WYLOT: 4.11 · 22:40 · WAW → NRT</span>
+    <p class="lead">Relacje z Tokio, Palau i Seulu pojawią się tutaj. Z Japonii w 2027 roku chcę pisać na bieżąco, z telefonu, wieczorami w hotelu.</p>
+    <span class="mono-maly">NASTĘPNY WYLOT: 31.10.2027 · WAW → TOKIO</span>
   </div>
 </section>
 
@@ -370,15 +402,15 @@
     </ul>
   </div>
   <div class="wrap">
-    <div class="podpis">© 2026 Jan · sam koduję tę stronę na Astro · zdjęcia: Wikimedia Commons (CC) · mapy © OpenStreetMap</div>
+    <div class="podpis">© 2026 Jan · sam koduję tę stronę na Astro · zdjęcia: Wikimedia Commons (CC), u góry Fabimaru, CC BY-SA 4.0 · mapy © OpenStreetMap</div>
     <div class="podpis" style="opacity:.4">10 PRINT "WIELKI ŁUK" · 20 GOTO 10</div>
   </div>
 </footer>
 
 <script>
   // Licznik: przed wyjazdem odlicza, w drodze pokazuje dzień podróży, po powrocie zapowiada relacje
-  const wylot = new Date('2026-11-04T22:40:00+01:00');
-  const powrot = new Date('2026-11-23T12:00:00+01:00');
+  const wylot = new Date('2027-10-31T20:00:00+01:00'); // termin roboczy
+  const powrot = new Date('2027-11-30T23:59:00+01:00');
   const tytul = document.getElementById('odlot-tytul');
   const pad = n => String(n).padStart(2, '0');
 
@@ -392,7 +424,7 @@
       document.getElementById('l-s').textContent = pad(Math.floor(d/1e3)%60);
     } else if (teraz < powrot) {
       const dzien = Math.floor((teraz - wylot)/864e5) + 1;
-      tytul.innerHTML = 'Jestem w drodze — <em>dzień ' + dzien + ' z 20.</em>';
+      tytul.innerHTML = 'Jestem w Japonii — <em>dzień ' + dzien + ' z 31.</em>';
       document.getElementById('licznik').style.display = 'none';
     } else {
       tytul.innerHTML = 'Wróciłem. <em>Relacje wkrótce.</em>';
